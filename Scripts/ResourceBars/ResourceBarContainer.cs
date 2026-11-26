@@ -3,10 +3,11 @@ using UnityEngine;
 
 namespace HealthBars.ResourceBars {
 	public class ResourceBarContainer : MonoBehaviour {
-		private static readonly Vector3 OffsetDisplayOver = new(0f, 1.625f, -1.625f);
-		private static readonly Vector3 OffsetDisplayBehind = new(0f, 0.1f, -0.1f);
+		private static readonly Vector3 OffsetDisplayOver = new(0f, 1.625f, -2.4375f);
+		private static readonly Vector3 OffsetDisplayBehind = new(0f, 0.1f, -1.6875f);
 
 		public int[] resourceIds;
+		public Vector3 baseOffset;
 
 		private EntityMonoBehaviour _entityMono;
 		private ResourceBar[] _bars;
@@ -50,7 +51,7 @@ namespace HealthBars.ResourceBars {
 			
 			var isHidden = Manager.prefs.hideInGameUI || (Manager.main.player != null && Manager.main.player.guestMode);
 			var displayOverObjects = Options.Instance.DisplayOverObjects || EntityMonoUtils.IsHiddenInsideWalls(_entityMono);
-			var offset = EntityMonoUtils.GetBottomOffset(_entityMono) + (displayOverObjects ? OffsetDisplayOver : OffsetDisplayBehind);
+			var offset = EntityMonoUtils.GetBottom(_entityMono) + baseOffset + (displayOverObjects ? OffsetDisplayOver : OffsetDisplayBehind);
 			
 			_transform.localPosition = offset;
 			_transform.localScale = isHidden ? Vector3.zero : new Vector3(1f / _transform.parent.localScale.x, 1f / _transform.parent.localScale.y, 1f / _transform.parent.localScale.z);

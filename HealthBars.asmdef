@@ -91,7 +91,9 @@
         "WorldPatcher.dll",
         "ZipSaveFolder.dll",
         "0Harmony.dll",
-        "ScriptableData.dll"
+        "ScriptableData.dll",
+        "Pug.ECS.States.Components.dll",
+        "Pug.ECS.States.Authoring.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [],

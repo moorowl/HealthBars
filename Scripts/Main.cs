@@ -8,9 +8,9 @@ using Object = UnityEngine.Object;
 
 namespace HealthBars {
 	public class Main : IMod {
-		public const string Version = "1.5";
-		public const string InternalName = "HealthBars";
-		public const string DisplayName = "Enemy Health Bars";
+		public static string Version { get; private set; }
+		public static string InternalName { get; private set; }
+		public static string DisplayName { get; private set; }
 		
 		internal static AssetBundle AssetBundle { get; private set; }
 		internal static ResourceBar ResourceBarPrefab { get; private set; }
@@ -19,13 +19,19 @@ namespace HealthBars {
 		internal static Dictionary<int, Resource> ResourceById { get; private set; }
 
 		public void EarlyInit() {
+			var loadedMod = API.ModLoader.LoadedMods.First(modInfo => modInfo.Handlers.Contains(this));
+			var loadedModMetadata = loadedMod.Metadata;
+		
+			Version = loadedModMetadata.version;
+			InternalName = loadedModMetadata.name;
+			DisplayName = loadedModMetadata.displayName;
+			if (string.IsNullOrWhiteSpace(DisplayName)) DisplayName = InternalName;
+
+			AssetBundle = loadedMod.AssetBundles[0];
+			
 			Debug.Log($"[{DisplayName}]: Mod version: {Version}");
 
-			var modInfo = API.ModLoader.LoadedMods.FirstOrDefault(modInfo => modInfo.Handlers.Contains(this));
-			AssetBundle = modInfo!.AssetBundles[0];
-			
 			Options.Instance.Init();
-			
 			InitResourceLookups();
 		}
 

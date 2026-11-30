@@ -11,7 +11,7 @@ namespace HealthBars {
 	public class Options {
 		public static Options Instance { get; private set; } = new();
 		
-		private const string FilePath = Main.InternalName + "/Options.json";
+		private static string FilePath => Main.InternalName + "/Options.json";
 		private const int CurrentVersion = 0;
 		private const float AutosaveInterval = 10f;
 
